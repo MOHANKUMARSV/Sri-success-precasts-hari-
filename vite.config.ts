@@ -1,0 +1,19 @@
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsConfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
+
+export default defineConfig({
+  plugins: [
+    tsConfigPaths(),
+    tailwindcss(),
+    tanstackStart({
+      // src/server.ts is the SSR error wrapper entry
+      server: { entry: "server" },
+    }),
+    nitro({ config: { preset: "vercel" } }),
+    viteReact(),
+  ],
+});
